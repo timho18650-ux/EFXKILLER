@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>247 Fitness vs EFX Fitness 競爭差距分析與戰略儀表板</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Google Fonts (Noto Sans TC) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Chosen Palette: "Strategic Calm" -->
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f8fafc; /* Slate-50 */
+            color: #1e293b; /* Slate-800 */
+        }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid currentColor;
+            width: 20px;
+            height: 20px;
+            -webkit-animation: spin 1s linear infinite; /* Safari */
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Markdown-like styling for AI response */
+        .ai-response ul { list-style-type: disc; margin-left: 1.2rem; margin-top: 0.5rem; }
+        .ai-response li { margin-bottom: 0.25rem; }
+        .ai-response strong { color: #4338ca; } /* Indigo-700 */
+        .ai-response h4 { font-weight: bold; margin-top: 0.5rem; color: #1e293b; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col">
+
+    <!-- Navigation / Header -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center gap-2">
+                        <span class="text-2xl font-bold text-slate-800 tracking-tight">24/7 vs EFX</span>
+                        <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded">戰略分析報告</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="scrollToSection('dashboard')" class="text-slate-600 hover:text-emerald-600 px-3 py-2 rounded-md text-sm font-medium transition-colors hidden sm:block">儀表板</button>
+                    <button onclick="scrollToSection('simulator')" class="text-slate-600 hover:text-emerald-600 px-3 py-2 rounded-md text-sm font-medium transition-colors hidden sm:block">戰略模擬</button>
+                    <button onclick="scrollToSection('ai-intelligence')" class="text-indigo-600 hover:text-indigo-800 px-3 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-1">
+                        <span>✨ AI 情報中心</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- Intro Section -->
+        <section class="text-center max-w-3xl mx-auto mb-10">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">差距分析與市場進攻策略</h1>
+            <p class="text-lg text-slate-600 leading-relaxed">
+                本報告分析 <strong>247 Fitness</strong> 與 <strong>EFX Fitness</strong> 的市場差距。
+                利用下方的 <span class="text-indigo-600 font-bold">✨ Gemini AI 引擎</span>，您可以全方位評估戰略風險、預算與市場反應。
+            </p>
+        </section>
+
+        <!-- KPI Comparison Cards -->
+        <section id="dashboard" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white overflow-hidden shadow rounded-lg border border-slate-100 card-hover">
+                <div class="px-5 py-5">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 bg-slate-100 rounded-md p-3">
+                            <span class="text-2xl">📍</span>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dt class="text-sm font-medium text-slate-500 truncate">便利性與覆蓋率</dt>
+                            <dd class="flex items-baseline">
+                                <div class="text-2xl font-semibold text-slate-900">247 勝</div>
+                            </dd>
+                        </div>
+                    </div>
+                    <div class="px-1 py-2 mt-2 bg-slate-50 rounded">
+                        <p class="text-xs text-slate-500">247 擁有全港高密度網絡，EFX 集中於核心商業區。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white overflow-hidden shadow rounded-lg border border-slate-100 card-hover">
+                <div class="px-5 py-5">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 bg-orange-100 rounded-md p-3">
+                            <span class="text-2xl">🔥</span>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dt class="text-sm font-medium text-slate-500 truncate">社群與氛圍</dt>
+                            <dd class="flex items-baseline">
+                                <div class="text-2xl font-semibold text-slate-900">EFX 勝</div>
+                            </dd>
+                        </div>
+                    </div>
+                    <div class="px-1 py-2 mt-2 bg-orange-50 rounded">
+                        <p class="text-xs text-orange-700">EFX 強調小組訓練與教練互動，247 為自助模式。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white overflow-hidden shadow rounded-lg border border-slate-100 card-hover">
+                <div class="px-5 py-5">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 bg-green-100 rounded-md p-3">
+                            <span class="text-2xl">💰</span>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dt class="text-sm font-medium text-slate-500 truncate">價格競爭力</dt>
+                            <dd class="flex items-baseline">
+                                <div class="text-2xl font-semibold text-slate-900">247 勝</div>
+                            </dd>
+                        </div>
+                    </div>
+                    <div class="px-1 py-2 mt-2 bg-green-50 rounded">
+                        <p class="text-xs text-green-700">247 月費門檻低且無合約壓力，EFX 單價較高。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white overflow-hidden shadow rounded-lg border border-slate-100 card-hover">
+                <div class="px-5 py-5">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 bg-blue-100 rounded-md p-3">
+                            <span class="text-2xl">🏋️</span>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dt class="text-sm font-medium text-slate-500 truncate">專業指導</dt>
+                            <dd class="flex items-baseline">
+                                <div class="text-2xl font-semibold text-slate-900">EFX 勝</div>
+                            </dd>
+                        </div>
+                    </div>
+                    <div class="px-1 py-2 mt-2 bg-blue-50 rounded">
+                        <p class="text-xs text-blue-700">EFX 核心價值在於教練課程，247 依賴使用者自主。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Analysis: Radar Chart & Simulator -->
+        <section id="simulator" class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="border-b border-slate-200 bg-slate-50 px-6 py-4 flex justify-between items-center flex-wrap gap-2">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                        戰略模擬器 (Strategy Simulator)
+                    </h2>
+                    <p class="text-sm text-slate-500 mt-1">點擊預設按鈕，或使用 AI 輸入自定義戰略，觀察競爭力變化。</p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
+                <!-- Left: Controls -->
+                <div class="lg:col-span-4 p-6 border-r border-slate-200 bg-slate-50/50 flex flex-col gap-4">
+                    <h3 class="font-semibold text-slate-700 mb-2">1. 選擇或輸入進攻策略：</h3>
+                    
+                    <!-- Preset Strategies -->
+                    <button onclick="updateScenario('baseline')" id="btn-baseline" class="strategy-btn active text-left px-4 py-3 rounded-lg border-2 transition-all hover:bg-white focus:outline-none">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold">現狀 (Baseline)</span>
+                            <span class="text-xs bg-slate-200 px-2 py-1 rounded text-slate-600">目前狀態</span>
+                        </div>
+                    </button>
+
+                    <button onclick="updateScenario('hybrid')" id="btn-hybrid" class="strategy-btn text-left px-4 py-3 rounded-lg border-2 border-transparent bg-white shadow-sm hover:border-emerald-300 transition-all focus:outline-none">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-emerald-800">增設功能性訓練區</span>
+                        </div>
+                    </button>
+
+                    <button onclick="updateScenario('digital')" id="btn-digital" class="strategy-btn text-left px-4 py-3 rounded-lg border-2 border-transparent bg-white shadow-sm hover:border-blue-300 transition-all focus:outline-none">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-blue-800">數位教練與挑戰</span>
+                        </div>
+                    </button>
+
+                    <!-- AI Custom Strategy Input -->
+                    <div class="mt-2 border-t border-slate-200 pt-4">
+                        <label class="block text-sm font-semibold text-indigo-900 mb-2">✨ 自定義 AI 戰略：</label>
+                        <div class="relative">
+                            <textarea id="custom-strategy-input" rows="2" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 resize-none" placeholder="例如：與保險公司合作推出「運動換保費」計劃..."></textarea>
+                            <button onclick="generateAIStrategy()" id="btn-ai-submit" class="mt-2 w-full bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium py-2 px-4 rounded-md shadow-sm transition-colors flex justify-center items-center gap-2">
+                                <span class="text-white">✨ AI 模擬分析</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 p-4 bg-indigo-50 rounded-lg border border-indigo-100">
+                        <h4 class="text-sm font-bold text-indigo-900 mb-2">策略洞察</h4>
+                        <p id="strategy-insight" class="text-sm text-indigo-800 leading-relaxed">
+                            目前 247 在「便利性」上遙遙領先，但在「社群感」與「專業指導」上與 EFX 存在巨大差距。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: Chart -->
+                <div class="lg:col-span-8 p-6 flex flex-col justify-center items-center bg-white relative">
+                    <!-- AI Loading Overlay -->
+                    <div id="ai-loading" class="hidden absolute inset-0 bg-white/80 z-10 flex flex-col items-center justify-center backdrop-blur-sm">
+                        <div class="spinner text-indigo-600 border-t-transparent w-10 h-10 mb-3"></div>
+                        <p class="text-indigo-800 font-medium animate-pulse">Gemini 正在分析您的戰略...</p>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="gapRadarChart"></canvas>
+                    </div>
+                    <div class="mt-4 flex gap-6 text-sm">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-slate-800"></span>
+                            <span>247 Fitness</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                            <span>EFX Fitness</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW AI Intelligence Center -->
+        <section id="ai-intelligence" class="py-4">
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-bold text-slate-800 flex items-center justify-center gap-2">
+                    <span class="text-indigo-600">✨</span> AI 戰略情報中心
+                </h2>
+                <p class="text-slate-500 text-sm">基於上方選擇的「<span id="current-strategy-name" class="font-bold text-slate-700">現狀 (Baseline)</span>」策略，進行全方位評估。</p>
+            </div>
+
+            <!-- 2x2 Grid Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Feature 1: Competitor Reaction -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-indigo-100 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="text-6xl">♟️</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">1. 對手反擊預測 (War Gaming)</h3>
+                    <p class="text-sm text-slate-500 mb-4">預測 EFX Fitness 會如何應對，找出您的戰略盲點。</p>
+                    
+                    <div id="reaction-content" class="bg-slate-50 rounded-lg p-4 min-h-[100px] text-sm text-slate-600 mb-4 border border-slate-200">
+                        <em>點擊下方按鈕開始模擬...</em>
+                    </div>
+                    <button onclick="predictCompetitorReaction()" id="btn-reaction" class="w-full bg-white border border-slate-300 hover:border-indigo-500 text-slate-700 hover:text-indigo-600 font-semibold py-2 px-4 rounded shadow-sm transition-all flex justify-center items-center gap-2">
+                        <span>🔮 預測 EFX 反擊</span>
+                    </button>
+                </div>
+
+                <!-- Feature 2: Marketing Generator -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-pink-100 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="text-6xl">📢</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">2. 行銷文案 (Copywriting)</h3>
+                    <p class="text-sm text-slate-500 mb-4">生成針對香港市場的 Instagram/Facebook 宣傳文案。</p>
+                    
+                    <div id="marketing-content" class="bg-slate-50 rounded-lg p-4 min-h-[100px] text-sm text-slate-600 mb-4 border border-slate-200 whitespace-pre-line">
+                        <em>等待生成創意...</em>
+                    </div>
+                    <button onclick="generateMarketingCopy()" id="btn-marketing" class="w-full bg-white border border-slate-300 hover:border-pink-500 text-slate-700 hover:text-pink-600 font-semibold py-2 px-4 rounded shadow-sm transition-all flex justify-center items-center gap-2">
+                        <span>✨ 生成社群貼文</span>
+                    </button>
+                </div>
+
+                <!-- Feature 3: Dynamic SWOT -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-amber-100 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="text-6xl">📊</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">3. 動態 SWOT 分析</h3>
+                    <p class="text-sm text-slate-500 mb-4">針對此特定戰略，重新評估 247 的優劣勢與機會。</p>
+                    
+                    <div id="swot-content" class="bg-slate-50 rounded-lg p-4 min-h-[100px] text-sm text-slate-600 mb-4 border border-slate-200">
+                        <em>點擊分析此戰略的 SWOT...</em>
+                    </div>
+                    <button onclick="generateSWOT()" id="btn-swot" class="w-full bg-white border border-slate-300 hover:border-amber-500 text-slate-700 hover:text-amber-600 font-semibold py-2 px-4 rounded shadow-sm transition-all flex justify-center items-center gap-2">
+                        <span>📋 生成 SWOT 矩陣</span>
+                    </button>
+                </div>
+
+                <!-- Feature 4: Budget & Feasibility -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-emerald-100 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="text-6xl">💰</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">4. 執行難度與預算估算</h3>
+                    <p class="text-sm text-slate-500 mb-4">AI 扮演 CFO，評估落地執行的成本與潛在難題。</p>
+                    
+                    <div id="budget-content" class="bg-slate-50 rounded-lg p-4 min-h-[100px] text-sm text-slate-600 mb-4 border border-slate-200">
+                        <em>等待財務評估...</em>
+                    </div>
+                    <button onclick="estimateBudget()" id="btn-budget" class="w-full bg-white border border-slate-300 hover:border-emerald-500 text-slate-700 hover:text-emerald-600 font-semibold py-2 px-4 rounded shadow-sm transition-all flex justify-center items-center gap-2">
+                        <span>💼 估算預算與難度</span>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Static Analysis Sections -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h3 class="text-xl font-bold text-slate-900 mb-4 border-b pb-2">EFX Fitness 核心優勢</h3>
+                <ul class="space-y-3">
+                    <li class="flex items-start">
+                        <span class="flex-shrink-0 w-6 h-6 flex items-center justify-center rounded-full bg-emerald-100 text-emerald-600 text-xs font-bold mt-0.5">1</span>
+                        <div class="ml-3">
+                            <h4 class="text-sm font-bold text-slate-800">高接觸服務 (High Touch)</h4>
+                            <p class="text-xs text-slate-500">販售「訓練成效」與「歸屬感」，而非單純場地。</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h3 class="text-xl font-bold text-slate-900 mb-4 border-b pb-2">247 Fitness 的切入點</h3>
+                <ul class="space-y-3">
+                    <li class="flex items-start">
+                        <span class="flex-shrink-0 w-6 h-6 flex items-center justify-center rounded-full bg-blue-100 text-blue-600 text-xs font-bold mt-0.5">1</span>
+                        <div class="ml-3">
+                            <h4 class="text-sm font-bold text-slate-800">降低轉移摩擦力</h4>
+                            <p class="text-xs text-slate-500">透過硬體升級吸引價格敏感的功能性訓練者。</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-8 mt-8">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-slate-500 text-sm">© 2023 戰略分析模擬 | Powered by Gemini API</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- API 易 (api.apiyi.com) + Gemini 配置 ---
+        const APIYI_BASE = "https://api.apiyi.com";
+        const apiKey = "YOUR_APIYI_KEY"; // 請到 https://api.apiyi.com/token 取得並替換
+        const geminiModel = "gemini-3-flash-preview";
+
+        // --- State Management ---
+        const state = {
+            currentScenarioKey: 'baseline',
+            currentStrategyName: '現狀 (Baseline)',
+            currentStrategyDesc: '247 依靠便利與價格，EFX 依靠服務與專業。',
+            chartInstance: null
+        };
+
+        // --- Data Definitions ---
+        const dataScenarios = {
+            baseline: {
+                label: "現狀 (Baseline)",
+                desc: "維持現有低成本、24小時自助模式。",
+                data247: [9, 3, 2, 9, 6], 
+                dataEFX: [5, 9, 9, 4, 8],
+                insight: "目前 247 在「便利性」與「價格」上佔優，但 EFX 在「專業指導」與「社群感」擁有絕對護城河。",
+                btnId: 'btn-baseline'
+            },
+            hybrid: {
+                label: "增設功能性訓練區",
+                desc: "釋放部分機械器材空間，改建為草皮、壺鈴與 TRX 區。",
+                data247: [9, 4, 3, 9, 8],
+                dataEFX: [5, 9, 9, 4, 8],
+                insight: "透過改裝場地引入草皮與功能性器材，247 在「器材多樣性」上追平 EFX。",
+                btnId: 'btn-hybrid'
+            },
+            digital: {
+                label: "數位教練與挑戰",
+                desc: "利用 APP 推送訓練計劃與社群挑戰。",
+                data247: [9, 7, 6, 9, 6],
+                dataEFX: [5, 9, 9, 4, 8],
+                insight: "數位策略能以低成本大幅縮小「指導」與「社群」的差距。",
+                btnId: 'btn-digital'
+            }
+        };
+
+        // --- Visualization Init ---
+        function initChart() {
+            const ctx = document.getElementById('gapRadarChart').getContext('2d');
+            state.chartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['便利性', '專業指導', '社群歸屬感', '價格競爭力', '器材多樣性'],
+                    datasets: [
+                        {
+                            label: '247 Fitness',
+                            data: dataScenarios.baseline.data247,
+                            fill: true,
+                            backgroundColor: 'rgba(30, 41, 59, 0.2)',
+                            borderColor: 'rgba(30, 41, 59, 1)',
+                            borderWidth: 2
+                        },
+                        {
+                            label: 'EFX Fitness',
+                            data: dataScenarios.baseline.dataEFX,
+                            fill: true,
+                            backgroundColor: 'rgba(16, 185, 129, 0.2)',
+                            borderColor: 'rgba(16, 185, 129, 1)',
+                            borderWidth: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { display: true, color: '#e2e8f0' },
+                            grid: { color: '#e2e8f0' },
+                            suggestedMin: 0,
+                            suggestedMax: 10,
+                            ticks: { display: false, stepSize: 2 }
+                        }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        // --- Main Update Logic ---
+        function updateScenario(scenarioKey, isAI = false, aiData = null) {
+            let scenario;
+            
+            // Clear all AI Intelligence results
+            document.getElementById('reaction-content').innerHTML = '<em>請點擊按鈕進行預測...</em>';
+            document.getElementById('marketing-content').innerHTML = '<em>等待生成創意文案...</em>';
+            document.getElementById('swot-content').innerHTML = '<em>點擊分析此戰略的 SWOT...</em>';
+            document.getElementById('budget-content').innerHTML = '<em>等待財務評估...</em>';
+
+            if (isAI && aiData) {
+                scenario = aiData;
+                state.currentScenarioKey = 'ai_custom';
+                state.currentStrategyName = "AI 自定義戰略";
+                state.currentStrategyDesc = document.getElementById('custom-strategy-input').value;
+            } else {
+                scenario = dataScenarios[scenarioKey];
+                state.currentScenarioKey = scenarioKey;
+                state.currentStrategyName = scenario.label;
+                state.currentStrategyDesc = scenario.desc;
+            }
+
+            // Update UI Labels
+            document.getElementById('current-strategy-name').innerText = state.currentStrategyName;
+
+            // Update Chart
+            state.chartInstance.data.datasets[0].data = scenario.data247;
+            state.chartInstance.update();
+
+            // Update Text
+            const insightBox = document.getElementById('strategy-insight');
+            insightBox.style.opacity = 0;
+            setTimeout(() => {
+                insightBox.innerText = scenario.insight;
+                insightBox.style.opacity = 1;
+            }, 200);
+
+            // Update Buttons
+            document.querySelectorAll('.strategy-btn').forEach(btn => {
+                btn.classList.remove('border-slate-800', 'bg-slate-50', 'ring-2', 'ring-slate-200');
+                btn.classList.add('border-transparent');
+            });
+            
+            if (!isAI && scenario.btnId) {
+                const activeBtn = document.getElementById(scenario.btnId);
+                activeBtn.classList.remove('border-transparent');
+                activeBtn.classList.add('border-slate-800', 'bg-slate-50', 'ring-2', 'ring-slate-200');
+            }
+        }
+
+        // --- Helper: Loading & Calling Gemini ---
+        async function runGeminiTask(btnId, containerId, prompt, loadingText = "分析中...") {
+            const btn = document.getElementById(btnId);
+            const container = document.getElementById(containerId);
+            
+            const originalBtnHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<div class="spinner text-slate-500 w-4 h-4 border-2"></div> <span>${loadingText}</span>`;
+            container.innerHTML = `<span class="animate-pulse">${loadingText}</span>`;
+
+            try {
+                const text = await callGemini(prompt, false);
+                container.innerHTML = `<div class="ai-response">${text.replace(/\n/g, '<br>')}</div>`;
+            } catch (e) {
+                container.innerText = "生成失敗，請檢查網絡或重試。";
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalBtnHtml;
+            }
+        }
+
+        // --- Feature 1: AI Strategy Simulator ---
+        async function generateAIStrategy() {
+            const inputField = document.getElementById('custom-strategy-input');
+            const userStrategy = inputField.value.trim();
+            const loadingOverlay = document.getElementById('ai-loading');
+            const submitBtn = document.getElementById('btn-ai-submit');
+
+            if (!userStrategy) return alert("請輸入戰略想法！");
+
+            loadingOverlay.classList.remove('hidden');
+            submitBtn.disabled = true;
+
+            const prompt = `
+                Act as a strategic analyst for 247 Fitness vs EFX Fitness.
+                Current 247 scores: [${dataScenarios.baseline.data247}].
+                User Strategy: "${userStrategy}".
+                Predict new 0-10 scores for: Convenience, Coaching, Community, Price, Equipment.
+                Provide a Traditional Chinese (HK) insight.
+                Return JSON: { "scores": [int, int, int, int, int], "insight": "string" }
+            `;
+
+            try {
+                const result = await callGemini(prompt, true);
+                if (result) {
+                    const aiScenario = {
+                        label: "AI 自定義 (Custom)",
+                        desc: userStrategy,
+                        data247: result.scores,
+                        dataEFX: dataScenarios.baseline.dataEFX,
+                        insight: `🤖 AI 分析：${result.insight}`,
+                        btnId: null
+                    };
+                    updateScenario(null, true, aiScenario);
+                }
+            } catch (e) {
+                alert("AI 分析失敗，請重試");
+            } finally {
+                loadingOverlay.classList.add('hidden');
+                submitBtn.disabled = false;
+            }
+        }
+
+        // --- Feature 2: Competitor Reaction ---
+        function predictCompetitorReaction() {
+            const strategy = state.currentStrategyDesc;
+            const prompt = `
+                Scenario: 247 Fitness executes strategy: "${strategy}".
+                Role: You are EFX Fitness management.
+                Task: How do you react? 
+                1. Give one specific counter-move (e.g., lower prices, exclusive events).
+                2. Identify one risk for 247 Fitness.
+                Output: Traditional Chinese (HK Style). Keep it concise.
+            `;
+            runGeminiTask('btn-reaction', 'reaction-content', prompt, "分析 EFX 反應...");
+        }
+
+        // --- Feature 3: Marketing Generator ---
+        function generateMarketingCopy() {
+            const strategy = state.currentStrategyDesc;
+            const prompt = `
+                Brand: 247 Fitness (HK).
+                Strategy/New Feature: "${strategy}".
+                Task: Write a short, catchy Instagram caption in HK Cantonese.
+                Tone: Energetic, welcoming, emphasizing value.
+                Include emojis and hashtags.
+            `;
+            runGeminiTask('btn-marketing', 'marketing-content', prompt, "撰寫文案...");
+        }
+
+        // --- Feature 4: Dynamic SWOT ---
+        function generateSWOT() {
+            const strategy = state.currentStrategyDesc;
+            const prompt = `
+                Act as a business consultant.
+                For the gym brand "247 Fitness" adopting the strategy: "${strategy}".
+                Generate a mini SWOT analysis (bullet points).
+                - **Strengths (優勢)**: Internal positives of this strategy.
+                - **Weaknesses (劣勢)**: Internal downsides/costs.
+                - **Opportunities (機會)**: External potential.
+                - **Threats (威脅)**: External risks.
+                Language: Traditional Chinese (HK). Format using Markdown-like bullets.
+            `;
+            runGeminiTask('btn-swot', 'swot-content', prompt, "生成 SWOT...");
+        }
+
+        // --- Feature 5: Budget & Feasibility ---
+        function estimateBudget() {
+            const strategy = state.currentStrategyDesc;
+            const prompt = `
+                Act as a CFO for a gym chain in Hong Kong.
+                Evaluate the strategy: "${strategy}".
+                Provide:
+                1. **Execution Difficulty (執行難度)**: 1-10 (10 is hardest).
+                2. **Budget Estimation (預算等級)**: Low / Medium / High.
+                3. **Key Cost Drivers (主要成本)**: List 2-3 main expenses (e.g., renovation, software dev, hiring).
+                Language: Traditional Chinese (HK).
+            `;
+            runGeminiTask('btn-budget', 'budget-content', prompt, "估算成本...");
+        }
+
+        // --- Helper: API易 OpenAI 相容介面呼叫 Gemini ---
+        async function callGemini(prompt, expectJson) {
+            try {
+                const response = await fetch(`${APIYI_BASE}/token`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${apiKey}`
+                    },
+                    body: JSON.stringify({
+                        model: geminiModel,
+                        messages: [{ role: 'user', content: prompt }],
+                        ...(expectJson && { response_format: { type: 'json_object' } })
+                    })
+                });
+                const data = await response.json();
+                if (data.error) throw new Error(data.error.message || JSON.stringify(data.error));
+                const text = data.choices[0].message.content;
+                return expectJson ? JSON.parse(text) : text;
+            } catch (error) {
+                console.error("API Error:", error);
+                return null;
+            }
+        }
+
+        // --- Init ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initChart();
+            // Set initial button state
+            const initialBtn = document.getElementById('btn-baseline');
+            initialBtn.classList.remove('border-transparent');
+            initialBtn.classList.add('border-slate-800', 'bg-slate-50', 'ring-2', 'ring-slate-200');
+        });
+
+        // Navigation
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if(element) element.scrollIntoView({behavior: "smooth", block: "start"});
+        }
+    </script>
+</body>
+</html>
